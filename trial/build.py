@@ -61,6 +61,10 @@ assert html.count("<title>") == 1, "找不到 <title>"
 html = html.replace("<title>", guard, 1)
 
 
+# 4) 連到美國稅務試算的試用版,不連正式版(兩個試用版成對製作)
+assert html.count("https://joesung0719.github.io/us-tax-planner/") == 2
+html = html.replace("https://joesung0719.github.io/us-tax-planner/", "https://joesung0719.github.io/us-tax-planner/trial/")
+
 out = pathlib.Path(args.out)
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(html, encoding="utf-8")
